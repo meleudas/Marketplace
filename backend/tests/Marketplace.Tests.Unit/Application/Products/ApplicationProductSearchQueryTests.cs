@@ -15,6 +15,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 namespace Marketplace.Tests;
 
 [Trait("Suite", "CatalogCategories")]
+[Trait("Suite", "ProductsModeration")]
 public class ApplicationProductSearchQueryTests
 {
     [Fact]

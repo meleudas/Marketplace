@@ -7,6 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
+using Npgsql;
 using Testcontainers.ClickHouse;
 using Testcontainers.Elasticsearch;
 using Testcontainers.Minio;
@@ -88,12 +89,25 @@ public sealed class MarketplaceContainersFixture : IAsyncLifetime
             _clickhouse.DisposeAsync().AsTask());
     }
 
-    public IServiceProvider CreateServiceProvider()
+    /// <summary>For tests that need an empty database: other tests in the collection share and seed the default one.</summary>
+    public async Task<IServiceProvider> CreateIsolatedServiceProviderAsync()
+    {
+        var connectionString = new NpgsqlConnectionStringBuilder(PostgresConnectionString)
+        {
+            Database = $"isolated_{Guid.NewGuid():N}"
+        }.ConnectionString;
+        var serviceProvider = CreateServiceProvider(connectionString);
+        await using var scope = serviceProvider.CreateAsyncScope();
+        await scope.ServiceProvider.GetRequiredService<ApplicationDbContext>().Database.MigrateAsync();
+        return serviceProvider;
+    }
+
+    public IServiceProvider CreateServiceProvider(string? postgresConnectionString = null)
     {
         var configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
-                ["ConnectionStrings:Database"] = PostgresConnectionString,
+                ["ConnectionStrings:Database"] = postgresConnectionString ?? PostgresConnectionString,
                 ["ConnectionStrings:Redis"] = RedisConnectionString,
                 ["Elasticsearch:Enabled"] = "true",
                 ["Elasticsearch:Url"] = ElasticsearchUrl,

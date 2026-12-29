@@ -179,7 +179,7 @@ jobs:
         run: dotnet build backend/Marketplace.slnx -c Release --no-restore
       - name: Catalog & categories domain gate
         run: |
-          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=CatalogCategories" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/catalog-coverage/ /p:CoverletOutputFormat=cobertura /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=catalog-unit-tests.trx" --results-directory backend/test-results
+          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=CatalogCategories" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/catalog-coverage/ /p:CoverletOutputFormat=cobertura /p:Include="[Marketplace.API]*Catalog*%2c[Marketplace.API]*Categor*%2c[Marketplace.Application]*Catalog*%2c[Marketplace.Application]*Categor*%2c[Marketplace.Domain]*Catalog*%2c[Marketplace.Domain]*Categor*%2c[Marketplace.Infrastructure]*Catalog*%2c[Marketplace.Infrastructure]*Categor*" /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=catalog-unit-tests.trx" --results-directory backend/test-results
           dotnet test backend/tests/Marketplace.Tests.Integration/Marketplace.Tests.Integration.csproj -c Release --no-build --filter "Suite=CatalogCategories" --logger "trx;LogFileName=catalog-integration-tests.trx" --results-directory backend/test-results
       - name: Upload catalog test artifacts
         if: always()
@@ -209,7 +209,7 @@ jobs:
         run: dotnet build backend/Marketplace.slnx -c Release --no-restore
       - name: Companies & workspace domain gate
         run: |
-          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=CompaniesWorkspace" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/companies-coverage/ /p:CoverletOutputFormat=cobertura /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=companies-unit-tests.trx" --results-directory backend/test-results
+          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=CompaniesWorkspace" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/companies-coverage/ /p:CoverletOutputFormat=cobertura /p:Include="[Marketplace.API]*Compan*%2c[Marketplace.Application]*Compan*%2c[Marketplace.Domain]*Compan*%2c[Marketplace.Infrastructure]*Compan*" /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=companies-unit-tests.trx" --results-directory backend/test-results
           dotnet test backend/tests/Marketplace.Tests.Integration/Marketplace.Tests.Integration.csproj -c Release --no-build --filter "Suite=CompaniesWorkspace" --logger "trx;LogFileName=companies-integration-tests.trx" --results-directory backend/test-results
       - name: Upload companies/workspace artifacts
         if: always()
@@ -239,7 +239,7 @@ jobs:
         run: dotnet build backend/Marketplace.slnx -c Release --no-restore
       - name: Favorites domain gate
         run: |
-          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Favorites" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/favorites-coverage/ /p:CoverletOutputFormat=cobertura /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=favorites-unit-tests.trx" --results-directory backend/test-results
+          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Favorites" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/favorites-coverage/ /p:CoverletOutputFormat=cobertura /p:Include="[Marketplace.API]*Favorite*%2c[Marketplace.Application]*Favorite*%2c[Marketplace.Domain]*Favorite*%2c[Marketplace.Infrastructure]*Favorite*" /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=favorites-unit-tests.trx" --results-directory backend/test-results
           dotnet test backend/tests/Marketplace.Tests.Integration/Marketplace.Tests.Integration.csproj -c Release --no-build --filter "Suite=Favorites" --logger "trx;LogFileName=favorites-integration-tests.trx" --results-directory backend/test-results
       - name: Upload favorites artifacts
         if: always()
@@ -269,7 +269,7 @@ jobs:
         run: dotnet build backend/Marketplace.slnx -c Release --no-restore
       - name: Inventory domain gate
         run: |
-          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Inventory" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/inventory-coverage/ /p:CoverletOutputFormat=cobertura /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=inventory-unit-tests.trx" --results-directory backend/test-results
+          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Inventory" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/inventory-coverage/ /p:CoverletOutputFormat=cobertura /p:Include="[Marketplace.API]*Inventory*%2c[Marketplace.API]*Warehouse*%2c[Marketplace.Application]*Inventory*%2c[Marketplace.Application]*Warehouse*%2c[Marketplace.Domain]*Inventory*%2c[Marketplace.Domain]*Warehouse*%2c[Marketplace.Infrastructure]*Inventory*%2c[Marketplace.Infrastructure]*Warehouse*" /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=inventory-unit-tests.trx" --results-directory backend/test-results
           dotnet test backend/tests/Marketplace.Tests.Integration/Marketplace.Tests.Integration.csproj -c Release --no-build --filter "Suite=Inventory" --logger "trx;LogFileName=inventory-integration-tests.trx" --results-directory backend/test-results
       - name: Upload inventory artifacts
         if: always()
@@ -299,7 +299,7 @@ jobs:
         run: dotnet build backend/Marketplace.slnx -c Release --no-restore
       - name: Notifications domain gate
         run: |
-          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Notifications" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/notifications-coverage/ /p:CoverletOutputFormat=cobertura /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=notifications-unit-tests.trx" --results-directory backend/test-results
+          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Notifications" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/notifications-coverage/ /p:CoverletOutputFormat=cobertura /p:Include="[Marketplace.API]*Notification*%2c[Marketplace.Application]*Notification*%2c[Marketplace.Domain]*Notification*%2c[Marketplace.Infrastructure]*Notification*" /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=notifications-unit-tests.trx" --results-directory backend/test-results
           dotnet test backend/tests/Marketplace.Tests.Integration/Marketplace.Tests.Integration.csproj -c Release --no-build --filter "Suite=Notifications" --logger "trx;LogFileName=notifications-integration-tests.trx" --results-directory backend/test-results
       - name: Upload notifications artifacts
         if: always()
@@ -359,7 +359,7 @@ jobs:
         run: dotnet build backend/Marketplace.slnx -c Release --no-restore
       - name: Shipping domain gate
         run: |
-          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Shipping" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/shipping-coverage/ /p:CoverletOutputFormat=cobertura /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=shipping-unit-tests.trx" --results-directory backend/test-results
+          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Shipping" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/shipping-coverage/ /p:CoverletOutputFormat=cobertura /p:Include="[Marketplace.API]*Shipping*%2c[Marketplace.API]*Shipment*%2c[Marketplace.Application]*Shipping*%2c[Marketplace.Application]*Shipment*%2c[Marketplace.Domain]*Shipping*%2c[Marketplace.Domain]*Shipment*%2c[Marketplace.Infrastructure]*Shipping*%2c[Marketplace.Infrastructure]*Shipment*" /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=shipping-unit-tests.trx" --results-directory backend/test-results
           dotnet test backend/tests/Marketplace.Tests.Integration/Marketplace.Tests.Integration.csproj -c Release --no-build --filter "Suite=Shipping" --logger "trx;LogFileName=shipping-integration-tests.trx" --results-directory backend/test-results
       - name: Upload shipping artifacts
         if: always()
@@ -389,7 +389,7 @@ jobs:
         run: dotnet build backend/Marketplace.slnx -c Release --no-restore
       - name: Coupons domain gate
         run: |
-          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Coupons" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/coupons-coverage/ /p:CoverletOutputFormat=cobertura /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=coupons-unit-tests.trx" --results-directory backend/test-results
+          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Coupons" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/coupons-coverage/ /p:CoverletOutputFormat=cobertura /p:Include="[Marketplace.API]*Coupon*%2c[Marketplace.Application]*Coupon*%2c[Marketplace.Domain]*Coupon*%2c[Marketplace.Infrastructure]*Coupon*" /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=coupons-unit-tests.trx" --results-directory backend/test-results
           dotnet test backend/tests/Marketplace.Tests.Integration/Marketplace.Tests.Integration.csproj -c Release --no-build --filter "Suite=Coupons" --logger "trx;LogFileName=coupons-integration-tests.trx" --results-directory backend/test-results
       - name: Upload coupons artifacts
         if: always()
@@ -419,7 +419,7 @@ jobs:
         run: dotnet build backend/Marketplace.slnx -c Release --no-restore
       - name: Reports domain gate
         run: |
-          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Reports" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/reports-coverage/ /p:CoverletOutputFormat=cobertura /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=reports-unit-tests.trx" --results-directory backend/test-results
+          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Reports" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/reports-coverage/ /p:CoverletOutputFormat=cobertura /p:Include="[Marketplace.API]*Report*%2c[Marketplace.Application]*Report*%2c[Marketplace.Domain]*Report*%2c[Marketplace.Infrastructure]*Report*" /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=reports-unit-tests.trx" --results-directory backend/test-results
           dotnet test backend/tests/Marketplace.Tests.Integration/Marketplace.Tests.Integration.csproj -c Release --no-build --filter "Suite=Reports" --logger "trx;LogFileName=reports-integration-tests.trx" --results-directory backend/test-results
       - name: Upload reports artifacts
         if: always()
@@ -449,7 +449,7 @@ jobs:
         run: dotnet build backend/Marketplace.slnx -c Release --no-restore
       - name: Chats domain gate
         run: |
-          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Chats" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/chats-coverage/ /p:CoverletOutputFormat=cobertura /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=chats-unit-tests.trx" --results-directory backend/test-results
+          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Chats" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/chats-coverage/ /p:CoverletOutputFormat=cobertura /p:Include="[Marketplace.API]*Chat*%2c[Marketplace.Application]*Chat*%2c[Marketplace.Domain]*Chat*%2c[Marketplace.Infrastructure]*Chat*" /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=chats-unit-tests.trx" --results-directory backend/test-results
           dotnet test backend/tests/Marketplace.Tests.Integration/Marketplace.Tests.Integration.csproj -c Release --no-build --filter "Suite=Chats" --logger "trx;LogFileName=chats-integration-tests.trx" --results-directory backend/test-results
       - name: Upload chats artifacts
         if: always()
@@ -479,7 +479,7 @@ jobs:
         run: dotnet build backend/Marketplace.slnx -c Release --no-restore
       - name: Support domain gate
         run: |
-          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Support" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/support-coverage/ /p:CoverletOutputFormat=cobertura /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=support-unit-tests.trx" --results-directory backend/test-results
+          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=Support" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/support-coverage/ /p:CoverletOutputFormat=cobertura /p:Include="[Marketplace.API]*Support*%2c[Marketplace.Application]*Support*%2c[Marketplace.Domain]*Support*%2c[Marketplace.Infrastructure]*Support*" /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=support-unit-tests.trx" --results-directory backend/test-results
           dotnet test backend/tests/Marketplace.Tests.Integration/Marketplace.Tests.Integration.csproj -c Release --no-build --filter "Suite=Support" --logger "trx;LogFileName=support-integration-tests.trx" --results-directory backend/test-results
       - name: Upload support artifacts
         if: always()
@@ -509,7 +509,7 @@ jobs:
         run: dotnet build backend/Marketplace.slnx -c Release --no-restore
       - name: Behavior & analytics domain gate
         run: |
-          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=BehaviorAnalytics" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/behavior-analytics-coverage/ /p:CoverletOutputFormat=cobertura /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=behavior-analytics-unit-tests.trx" --results-directory backend/test-results
+          dotnet test backend/tests/Marketplace.Tests.Unit/Marketplace.Tests.Unit.csproj -c Release --no-build --filter "Suite=BehaviorAnalytics" /p:CollectCoverage=true /p:CoverletOutput=backend/test-results/behavior-analytics-coverage/ /p:CoverletOutputFormat=cobertura /p:Include="[Marketplace.API]*Behavior*%2c[Marketplace.Application]*Behavior*%2c[Marketplace.Domain]*Behavior*%2c[Marketplace.Infrastructure]*Behavior*" /p:Threshold=12 /p:ThresholdType=line /p:ThresholdStat=total --logger "trx;LogFileName=behavior-analytics-unit-tests.trx" --results-directory backend/test-results
           dotnet test backend/tests/Marketplace.Tests.Integration/Marketplace.Tests.Integration.csproj -c Release --no-build --filter "Suite=BehaviorAnalytics" --logger "trx;LogFileName=behavior-analytics-integration-tests.trx" --results-directory backend/test-results
       - name: Upload behavior/analytics artifacts
         if: always()

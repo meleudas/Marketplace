@@ -1,5 +1,7 @@
+using Elastic.Clients.Elasticsearch;
 using Marketplace.Application;
 using Marketplace.Infrastructure;
+using Marketplace.Infrastructure.External.Search;
 using Marketplace.Infrastructure.Persistence;
 using Marketplace.Tests.Common.Catalog;
 using Microsoft.EntityFrameworkCore;
@@ -56,6 +58,10 @@ public sealed class MarketplaceCatalogSearchContainersFixture : IAsyncLifetime
         await db.Database.MigrateAsync();
 
         await CatalogSearchFilterFixtureSeeder.SeedAsync(serviceProvider);
+
+        // Elasticsearch makes writes searchable only after a refresh.
+        var indexName = scope.ServiceProvider.GetRequiredService<ProductSearchIndexManager>().IndexName;
+        await scope.ServiceProvider.GetRequiredService<ElasticsearchClient>().Indices.RefreshAsync(indexName);
     }
 
     public async Task DisposeAsync()

@@ -59,7 +59,7 @@ public static class CatalogSearchFilterOracle
     public static readonly CatalogSearchFixtureProduct[] SeedAnchorProducts =
     [
         new("seed-book-001", 14, FictionRootCategoryId, "Тарас Шевченко", "", "", 349, "in_stock", "Кобзар"),
-        new("seed-book-002", 14, FictionRootCategoryId, "Леся Українка", "", "", 299, "in_stock", "Лісова пісня"),
+        new("seed-book-002", 14, FictionRootCategoryId, "Леся Українка", "", "", 299, "out_of_stock", "Лісова пісня"),
         new("seed-book-003", 11, FictionRootCategoryId, "Михайло Коцюбинський", "", "", 279, "in_stock", "Тіні забутих предків"),
         new("seed-book-004", 16, FictionRootCategoryId, "Михайло Коцюбинський", "", "", 249, "in_stock", "Intermezzo"),
     ];

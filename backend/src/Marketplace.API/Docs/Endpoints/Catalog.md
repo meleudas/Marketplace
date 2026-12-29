@@ -131,6 +131,71 @@
   - Статус: `implemented`
 - **Повертає:** масив `ProductListItemDto` (у т.ч. `availableQty`, `availabilityStatus`).
 
+## `GET /catalog/products/on-sale`
+
+- **Summary (1 рядок):** Активні товари зі знижкою.
+- **Призначення:** список активних товарів зі знижкою з фільтрами та пагінацією.
+- **Хто може викликати:**
+  - JWT: не потрібна
+  - Глобальні ролі: —
+  - Компанійні ролі: —
+- **Бізнес-логіка:**
+  1. Розгорнути `categoryIds` до дочірніх категорій
+  2. Виконати запит в Elasticsearch; при помилці — fallback на `ListActiveOnSaleAsync`
+  3. Повернути `ProductSearchResultDto` із зображеннями та пагінацією
+- **Side effects (синхронно):** —
+- **Async / «магія»:** —
+- **Приймає (query):**
+  - `categoryIds` (repeatable long, опційно), `companyId` (guid, опційно)
+  - `minPrice` / `maxPrice` (decimal, опційно)
+  - `minDiscountPercent` (decimal, опційно) — мінімальний відсоток знижки
+  - `availabilityStatus` (`out_of_stock` / `low_stock` / `in_stock`, опційно)
+  - `sort` (string, опційно)
+  - `page` (int, default 1), `pageSize` (int, default 20), `searchAfter` (cursor, опційно)
+- **Повертає:** `ProductSearchResultDto` (`items`, `total`, `page`, `pageSize`, `nextSearchAfter`).
+
+## `GET /catalog/products/new`
+
+- **Summary (1 рядок):** Новинки каталогу.
+- **Призначення:** список активних товарів від найновіших з фільтрами та пагінацією.
+- **Хто може викликати:**
+  - JWT: не потрібна
+  - Глобальні ролі: —
+  - Компанійні ролі: —
+- **Бізнес-логіка:**
+  1. Розгорнути `categoryIds` до дочірніх категорій
+  2. Виконати запит в Elasticsearch; при помилці — fallback на `ListActiveNewestAsync`
+  3. Повернути `ProductSearchResultDto` із зображеннями та пагінацією
+- **Side effects (синхронно):** —
+- **Async / «магія»:** —
+- **Приймає (query):**
+  - `categoryIds` (repeatable long, опційно), `companyId` (guid, опційно)
+  - `minPrice` / `maxPrice` (decimal, опційно)
+  - `availabilityStatus` (`out_of_stock` / `low_stock` / `in_stock`, опційно)
+  - `page` (int, default 1), `pageSize` (int, default 20), `searchAfter` (cursor, опційно)
+- **Повертає:** `ProductSearchResultDto` (`items`, `total`, `page`, `pageSize`, `nextSearchAfter`).
+
+## `GET /catalog/products/popular`
+
+- **Summary (1 рядок):** Популярні товари каталогу.
+- **Призначення:** список активних товарів за популярністю з фільтрами та пагінацією.
+- **Хто може викликати:**
+  - JWT: не потрібна
+  - Глобальні ролі: —
+  - Компанійні ролі: —
+- **Бізнес-логіка:**
+  1. Розгорнути `categoryIds` до дочірніх категорій
+  2. Виконати запит в Elasticsearch; при помилці — fallback на `ListActivePopularAsync`
+  3. Повернути `ProductSearchResultDto` із зображеннями та пагінацією
+- **Side effects (синхронно):** —
+- **Async / «магія»:** —
+- **Приймає (query):**
+  - `categoryIds` (repeatable long, опційно), `companyId` (guid, опційно)
+  - `minPrice` / `maxPrice` (decimal, опційно)
+  - `availabilityStatus` (`out_of_stock` / `low_stock` / `in_stock`, опційно)
+  - `page` (int, default 1), `pageSize` (int, default 20), `searchAfter` (cursor, опційно)
+- **Повертає:** `ProductSearchResultDto` (`items`, `total`, `page`, `pageSize`, `nextSearchAfter`).
+
 ## `GET /catalog/products/facets`
 
 - **Summary (1 рядок):** Унікальні значення фільтрів каталогу (authors, genres, formats, tags).

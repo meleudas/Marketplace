@@ -35,7 +35,7 @@ public sealed class CheckoutPostgresTests
     [Fact]
     public async Task Checkout_With_Postgres_Persists_Order_Payment_Outbox_And_Clears_Cart()
     {
-        await using var scope = _fixture.CreateServiceProvider().CreateAsyncScope();
+        await using var scope = (await _fixture.CreateIsolatedServiceProviderAsync()).CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         var fixture = await SeedCheckoutFixtureAsync(db);
 
