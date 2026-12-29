@@ -7,6 +7,7 @@ using Marketplace.Application.Products.DTOs;
 using Marketplace.Application.Products.Queries.GetCatalogAuthors;
 using Marketplace.Domain.Shared.Kernel;
 using MediatR;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging.Abstractions;
 
@@ -161,7 +162,10 @@ public class ApiCatalogControllerTests
             NextResult = Result<ProductSearchResultDto>.Success(new ProductSearchResultDto([], 0, 1, 20))
         };
 
-        var controller = new CatalogController(sender, NullLogger<CatalogController>.Instance);
+        var controller = new CatalogController(sender, NullLogger<CatalogController>.Instance)
+        {
+            ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() }
+        };
         var response = await controller.SearchProducts(
             new SearchCatalogProductsRequest("Keyboard", null, [1, 2], null, 10, 1000, "in_stock", null, null, null, null, "price_asc", 2, 25, "cursor"),
             CancellationToken.None);

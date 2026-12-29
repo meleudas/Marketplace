@@ -1,8 +1,12 @@
 using System.Net;
 using System.Net.Http.Json;
 using Marketplace.API.Controllers;
+using Marketplace.Application.Payments.Ports;
+using Marketplace.Tests.Common.Fakes;
 using Marketplace.Tests.Common.Seed;
 using Marketplace.Tests.Fixtures;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace Marketplace.Tests.Returns;
@@ -33,11 +37,17 @@ public sealed class ReturnsRefundWorkflowE2ETests
         var received = await buyer.PostAsync($"/companies/{companyId}/returns/{returnId}/received", null);
         Assert.Equal(HttpStatusCode.OK, received.StatusCode);
 
-        var admin = await _fixture.LoginSeedUserAsync(SeedTestConstants.AdminEmail);
+        // Refund calls the payment provider, so replace LiqPay with the shared fake.
+        // The fixture disposes derived factories; disposing here would break Hangfire's static logger for later tests.
+        var factory = _fixture.Factory.WithWebHostBuilder(builder =>
+            builder.ConfigureTestServices(services => services.AddScoped<ILiqPayPort, FakeLiqPayPort>()));
+        var admin = factory.CreateClient();
+        admin.DefaultRequestHeaders.Authorization =
+            (await _fixture.LoginSeedUserAsync(SeedTestConstants.AdminEmail)).DefaultRequestHeaders.Authorization;
         admin.DefaultRequestHeaders.Add("Idempotency-Key", $"e2e-return-refund-{returnId}");
         var refund = await admin.PostAsJsonAsync(
             $"/admin/returns/{returnId}/refund",
-            new ProcessReturnRefundBody(899m),
+            new ProcessReturnRefundBody(349m),
             E2EJsonOptions.Default);
         Assert.Equal(HttpStatusCode.OK, refund.StatusCode);
 

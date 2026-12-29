@@ -32,7 +32,7 @@ public sealed class CouponEligibilityPostgresTests
     [Fact]
     public async Task Validate_Apply_And_Consume_Coupon_On_Postgres()
     {
-        await using var scope = _fixture.CreateServiceProvider().CreateAsyncScope();
+        await using var scope = (await _fixture.CreateIsolatedServiceProviderAsync()).CreateAsyncScope();
         var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
         var fixture = await SeedFixtureAsync(db);
 

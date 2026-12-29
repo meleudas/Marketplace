@@ -92,7 +92,7 @@ public sealed class ReturnRefundLedgerPostgresTests
             CancellationToken.None)).Count;
 
         var refunded = await refund.Handle(
-            new ProcessReturnRefundCommand(SeedTestConstants.ReturnRequestId, SeedTestConstants.AdminUserId, 899m),
+            new ProcessReturnRefundCommand(SeedTestConstants.ReturnRequestId, SeedTestConstants.AdminUserId, 349m),
             CancellationToken.None);
         Assert.True(refunded.IsSuccess);
         Assert.Equal(nameof(ReturnRequestStatus.Refunded), refunded.Value!.Status);
